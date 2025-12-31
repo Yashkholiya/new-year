@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy New Year 🎉</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    /* Soft floating lights */
+    .light {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      opacity: 0.25;
+      animation: float 12s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-120px); }
+    }
+
+    .container {
+      text-align: center;
+      padding: 25px;
+      z-index: 2;
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      margin-bottom: 15px;
+      text-shadow: 0 0 15px gold;
+    }
+
+    p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      opacity: 0.95;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    }
+
+    #countdown {
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .from {
+      margin-top: 15px;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating background lights -->
+  <script>
+    for (let i = 0; i < 18; i++) {
+      const light = document.createElement("div");
+      light.className = "light";
+      const size = Math.random() * 80 + 30;
+      light.style.width = size + "px";
+      light.style.height = size + "px";
+      light.style.left = Math.random() * 100 + "vw";
+      light.style.background =
+        ["#FFD700", "#FF69B4", "#00FFFF", "#7CFC00"][Math.floor(Math.random() * 4)];
+      light.style.animationDuration = (Math.random() * 10 + 8) + "s";
+      document.body.appendChild(light);
+    }
+  </script>
+
+  <div class="container">
+    <h1>🎉 Happy New Year 2026 🎉</h1>
+    <p>May this year bring happiness, success & peace ✨</p>
+
+    <div class="card">
+      <div id="countdown">Loading...</div>
+      <div class="from">— From <strong>Yash</strong> ❤️</div>
+    </div>
+  </div>
+
+  <script>
+    const countdown = document.getElementById("countdown");
+    const newYear = new Date("January 1, 2026 00:00:00").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = newYear - now;
+
+      if (diff <= 0) {
+        countdown.innerHTML = "🎆 Welcome to 2026! 🎆";
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      countdown.innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+    }, 1000);
+  </script>
+
+</body>
+</html>
